@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from sys import argv
+
+if len(argv) > 1:
+    port = int(argv[1])
+else:
+    port = 8888
+
+server_address = ('127.0.0.1', port)
+
+with HTTPServer(server_address, partial(SimpleHTTPRequestHandler, directory="build/wasm")) as httpd:
+    print(f"Serving on http://localhost:{port} (Ctrl+C to stop)")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down.")
+

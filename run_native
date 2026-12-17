@@ -1,0 +1,4 @@
+#!/usr/bin/bash
+
+build/native/mks_poker
+
