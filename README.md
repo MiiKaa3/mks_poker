@@ -156,3 +156,7 @@ mks_poker/
 - [PokerKit](https://github.com/uoftcprg/pokerkit): Python poker engine, used here as a test oracle
 - [RLCard](https://github.com/datamllab/rlcard): RL toolkit for card games
 - [Emscripten docs](https://emscripten.org/docs/)
+
+## AI acknowledgement
+
+Project planning, architecture discussion, the initial build setup and this README were developed with help from Claude (Anthropic), used as a planning and learning assistant. All design decisions and code in this repository were written and maintained by me.
