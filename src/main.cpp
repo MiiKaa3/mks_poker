@@ -7,8 +7,16 @@ int main() {
 
 #ifdef __EMSCRIPTEN__
     std::cout << "Hello WebAssembly!" << std::endl;
+#elif defined(NDEBUG)
+    std::cout << "Hello Native (Release)!" << std::endl;
 #else
-    std::cout << "Hello Native!" << std::endl;
+    std::cout << "Hello Native (Debug)!" << std::endl;
+
+    int arr[5] = { 0, 1, 2, 3, 4 };
+    for (int i = 0; i <= 5; i++) {  // bad code! ASan should spot this...
+        std::cout << arr[i] << " ";
+    }
+    std::cout << std::endl;
 #endif
 
     std::cout << a << "+" << b << "=" << c << std::endl;
