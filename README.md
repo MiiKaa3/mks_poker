@@ -159,4 +159,4 @@ mks_poker/
 
 ## AI acknowledgement
 
-Project planning, architecture discussion, the initial build setup and this README were developed with help from Claude (Anthropic), used as a planning and learning assistant. All design decisions and code in this repository were written and maintained by me.
+Project planning, architecture discussion, the initial build setup was developed with help from Claude (Anthropic), used as a planning and learning assistant. The project README was generated using Claude (Anthropic). All design decisions are my own, and all code in this repository was written and maintained by me.
