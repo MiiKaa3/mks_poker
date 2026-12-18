@@ -7,10 +7,18 @@ int main() {
     
 #ifdef __EMSCRIPTEN__
     std::cout << "Hello WebAssembly!" << std::endl;
-#elif defined(NDEBUG)
-    std::cout << "Hello Native (Release)!" << std::endl;
+#elif defined(_WIN32)
+  #ifdef NDEBUG
+    std::cout << "Hello Windows (Release)!" << std::endl;
+  #else
+    std::cout << "Hello Windows (Debug)!" << std::endl;
+  #endif
 #else
+  #ifdef NDEBUG
+    std::cout << "Hello Native (Release)!" << std::endl;
+  #else
     std::cout << "Hello Native (Debug)!" << std::endl;
+  #endif
 #endif
 
     mks::engine::random rng { 67 };

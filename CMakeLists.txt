@@ -11,8 +11,15 @@ target_include_directories(mks_poker_engine PUBLIC src)
 add_executable(mks_poker src/main.cpp)
 target_link_libraries(mks_poker PRIVATE mks_poker_engine)
 
-
 if(EMSCRIPTEN)
-  # Emit poker.html (+ poker.js, poker.wasm) with Emscripten's default page
+  # Emit mks_poker.html (+ mks_poker.js, mks_poker.wasm) with Emscripten's default page
   set_target_properties(mks_poker PROPERTIES SUFFIX ".html")
 endif()
+
+function(mks_set_warnings target)
+  target_compile_options(${target} PRIVATE
+    $<IF:$<CXX_COMPILER_ID:MSVC>,/W4,-Wall -Wextra -Wpedantic>)
+endfunction()
+
+mks_set_warnings(mks_poker_engine)
+mks_set_warnings(mks_poker)
