@@ -47,7 +47,7 @@ Planned components:
 - [x] CMake presets (`native-debug`, `native-release`, `wasm`)
 - [ ] Test framework (Catch2 or GoogleTest)
 - [x] ASan/UBSan on native debug builds
-- [ ] Seedable, deterministic RNG used everywhere: every hand replayable from seed + actions
+- [x] Seedable, deterministic RNG used everywhere: every hand replayable from seed + actions
 
 ### Phase 1: Cards and hand evaluation
 - [ ] Bitmask card representation (64-bit hands and boards)
