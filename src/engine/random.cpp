@@ -18,6 +18,15 @@ std::uint32_t mks::engine::random::next_u32() {
 }
 
 std::uint32_t mks::engine::random::uniform(std::uint32_t n) {
-    return 0;
+    assert(n != 0);
+
+    const std::uint32_t threshold = (std::uint32_t{0} - n) % n;
+
+    while (true) {
+        std::uint32_t x = next_u32();
+        if (x >= threshold) {
+            return x % n;
+        }
+    }
 }
 
