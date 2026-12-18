@@ -142,12 +142,17 @@ Then open **http://localhost:8000/poker.html**. Stop the server with Ctrl+C. Aft
 
 ```
 mks_poker/
-├── CMakeLists.txt    # Native (Debug/Release) + Emscripten build
-├── CMakePresets.txt  # Build presets: native-debug, native-release, wasm
+├── CMakeLists.txt      # Native (Debug/Release) + Emscripten build
+├── CMakePresets.txt    # Build presets: native-debug, native-release, wasm
 ├── src/
-│   └── main.cpp      # Entry point (hello world for both targets)
-├── emsdk_env         # Source this to load Emscripten into your shell
-├── server            # Local dev server (localhost only)
+│   └── main.cpp        # Entry point (hello world for both targets)
+│   └── engine/         # mks_poker engine library  
+│       └── core.cpp    # Engine core
+│       └── core.hpp  
+│       └── random.cpp  # Deterministic cross platform PRNG
+│       └── random.hpp  
+├── emsdk_env           # Source this to load Emscripten into your shell
+├── server              # Local dev server (localhost only)
 ├── .gitignore
 └── README.md
 ```

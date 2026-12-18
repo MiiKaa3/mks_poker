@@ -1,25 +1,34 @@
 #include <iostream>
+#include <random>
+#include "engine/core.hpp"
+#include "engine/random.hpp"
 
 int main() {
-    int a = 1;
-    int b = 2;
-    int c = a+b;
-
+    
 #ifdef __EMSCRIPTEN__
     std::cout << "Hello WebAssembly!" << std::endl;
 #elif defined(NDEBUG)
     std::cout << "Hello Native (Release)!" << std::endl;
 #else
     std::cout << "Hello Native (Debug)!" << std::endl;
-
-    int arr[5] = { 0, 1, 2, 3, 4 };
-    for (int i = 0; i <= 5; i++) {  // bad code! ASan should spot this...
-        std::cout << arr[i] << " ";
-    }
-    std::cout << std::endl;
 #endif
 
-    std::cout << a << "+" << b << "=" << c << std::endl;
+    std::mt19937 gen(67);
+    
+    for (int i = 0; i < 10; i++) {
+        std::cout << gen() << " ";  // platform independent, because mt19937 is standardised
+    }
+    std::cout << std::endl;
+
+    std::uniform_int_distribution<int> dist(1, 6);
+
+    for (int i = 0; i < 10; i++) {
+        std::cout << dist(gen) << " ";  // platform dependent, because these distribution functions are not standardised!
+    }
+    std::cout << std::endl << "New day!" << std::endl;
+
+    mks::engine::print_msg("what's up corelib!");
+    mks::engine::init(67);
 
     return 0;
 }
