@@ -31,7 +31,7 @@ public:
         }
     }
 private:
-    uint64_t initial_seed;
+    std::uint64_t initial_seed;
     std::mt19937 gen;
 };
 
