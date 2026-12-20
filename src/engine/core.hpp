@@ -2,6 +2,7 @@
 #define MKS_POKER_CORE_HPP
 
 #include <cstdint>
+#include <iostream>
 
 namespace mks::engine {
 
@@ -10,7 +11,7 @@ namespace mks::engine {
 }
 
 std::uint64_t draw(std::uint64_t& src, std::uint64_t& dst, std::uint32_t i);
-void print_cards(std::uint64_t cards);
+void print_cards(std::uint64_t cards, std::ostream& out = std::cout);
 
 }
 
