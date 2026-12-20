@@ -29,14 +29,14 @@ int main() {
     mks::engine::print_cards(hand);
     std::cout << std::endl;
 
-    mks::engine::draw(deck, hand, 16);
+    mks::engine::draw(deck, hand, 12);
 
     mks::engine::print_cards(deck);
     std::cout << "| ";
     mks::engine::print_cards(hand);
     std::cout << std::endl;
 
-    mks::engine::draw(deck, hand, 16);
+    mks::engine::draw(deck, hand, 29);
 
     mks::engine::print_cards(deck);
     std::cout << "| ";
