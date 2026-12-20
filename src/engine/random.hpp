@@ -12,7 +12,7 @@ namespace mks::engine {
 
 class random {
 public:
-    explicit random(std::uint64_t);
+    explicit random(std::uint64_t seed);
     std::uint64_t seed() const { return initial_seed; }
     std::uint32_t next_u32();
     std::uint32_t uniform(std::uint32_t n);
