@@ -1,7 +1,7 @@
 #include <bit>
 #include <cassert>
 #include <string_view>
-#include "engine/core.hpp"
+#include "engine/cards.hpp"
 
 std::uint64_t mks::engine::draw(std::uint64_t& src, std::uint64_t& dst, std::uint32_t i) {
     assert(i < static_cast<std::uint32_t>(std::popcount(src)));

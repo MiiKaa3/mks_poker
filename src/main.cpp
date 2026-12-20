@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdint>
-#include "engine/core.hpp"
+#include "engine/cards.hpp"
+#include "engine/table.hpp"
 #include "engine/random.hpp"
 
 int main() {

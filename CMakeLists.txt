@@ -15,7 +15,8 @@ endfunction()
 
 # --- Engine library ---------------------------------------------------------
 add_library(mks_poker_engine STATIC
-  src/engine/core.cpp
+  src/engine/cards.cpp
+  src/engine/table.cpp
   src/engine/random.cpp
 )
 target_include_directories(mks_poker_engine PUBLIC src)
