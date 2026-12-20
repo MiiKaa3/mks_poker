@@ -45,18 +45,32 @@ void print_table(Table<N> table, std::ostream& out = std::cout) {
 }
 
 template <std::size_t N>
-std::uint64_t draw(Table<N>& table, std::int64_t p, Random& rng) {
-    if (p == -1) {
-        return draw(table.deck, table.burn, rng.uniform(std::popcount(table.deck)));
-    } else if (p == -2) {
-        return draw(table.deck, table.board[0], rng.uniform(std::popcount(table.deck)));
-    } else if (p == -3) {
-        return draw(table.deck, table.board[1], rng.uniform(std::popcount(table.deck)));
-    } else if (p == -4) {
-        return draw(table.deck, table.board[2], rng.uniform(std::popcount(table.deck)));
-    } else {
-        return draw(table.deck, table.player[static_cast<std::uint64_t>(p)], rng.uniform(std::popcount(table.deck)));
-    }
+std::uint64_t draw_player(Table<N>& table, std::uint64_t p, Random& rng) {
+    return draw(table.deck, table.player[p], rng.uniform(std::popcount(table.deck)));
+}
+
+template <std::size_t N>
+std::uint64_t draw_burn(Table<N>& table, Random& rng) {
+    return draw(table.deck, table.burn, rng.uniform(std::popcount(table.deck)));
+}
+
+template <std::size_t N>
+std::uint64_t draw_flop(Table<N>& table, Random& rng) {
+    std::uint64_t flop { 0 };
+    flop |= draw(table.deck, table.board[0], rng.uniform(std::popcount(table.deck)));
+    flop |= draw(table.deck, table.board[0], rng.uniform(std::popcount(table.deck)));
+    flop |= draw(table.deck, table.board[0], rng.uniform(std::popcount(table.deck)));
+    return flop;
+}
+
+template <std::size_t N>
+std::uint64_t draw_turn(Table<N>& table, Random& rng) {
+    return draw(table.deck, table.board[1], rng.uniform(std::popcount(table.deck)));
+}
+
+template <std::size_t N>
+std::uint64_t draw_river(Table<N>& table, Random& rng) {
+    return draw(table.deck, table.board[2], rng.uniform(std::popcount(table.deck)));
 }
 
 }

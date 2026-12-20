@@ -24,28 +24,26 @@ int main() {
 
     mks::engine::Random rng { 67 };
     mks::engine::Table<2> table;
-
-    mks::engine::print_table(table);
-    mks::engine::draw(table, 0, rng);
-    mks::engine::draw(table, 1, rng);
     mks::engine::print_table(table);
 
-    mks::engine::draw(table, 0, rng);
-    mks::engine::draw(table, 1, rng);
+    mks::engine::draw_player(table, 0, rng);
+    mks::engine::draw_player(table, 1, rng);
     mks::engine::print_table(table);
 
-    mks::engine::draw(table, -1, rng);
-    mks::engine::draw(table, -2, rng);
-    mks::engine::draw(table, -2, rng);
-    mks::engine::draw(table, -2, rng);
+    mks::engine::draw_player(table, 0, rng);
+    mks::engine::draw_player(table, 1, rng);
     mks::engine::print_table(table);
 
-    mks::engine::draw(table, -1, rng);
-    mks::engine::draw(table, -3, rng);
+    mks::engine::draw_burn(table, rng);
+    mks::engine::draw_flop(table, rng);
     mks::engine::print_table(table);
 
-    mks::engine::draw(table, -1, rng);
-    mks::engine::draw(table, -4, rng);
+    mks::engine::draw_burn(table, rng);
+    mks::engine::draw_turn(table, rng);
+    mks::engine::print_table(table);
+
+    mks::engine::draw_burn(table, rng);
+    mks::engine::draw_river(table, rng);
     mks::engine::print_table(table);
 
     table.reset();
