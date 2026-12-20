@@ -36,7 +36,7 @@ TEST_CASE("std::mt19937 matches the value the C++ standard specifies", "[random]
 // ---------------------------------------------------------------------------
 
 TEST_CASE("next_u32: golden sequence for seed 67", "[random][golden]") {
-    eng::random rng{67};
+    eng::Random rng{67};
     const std::array<std::uint32_t, 10> expected{
         916852722u,  2392709928u, 4180667097u, 3709394777u, 4264305286u,
         1881782058u, 1858207333u, 3865252592u, 2114031021u, 1174615545u,
@@ -49,7 +49,7 @@ TEST_CASE("next_u32: golden sequence for seed 67", "[random][golden]") {
 TEST_CASE("next_u32: the upper 32 bits of the seed matter", "[random][golden]") {
     // Same low 32 bits as seed 67, different high bits. Before the seed_seq
     // fix, these two seeds would have produced identical streams.
-    eng::random rng{67ull | (1ull << 32)};
+    eng::Random rng{67ull | (1ull << 32)};
     const std::array<std::uint32_t, 5> expected{
         368269310u, 3252604841u, 2992212076u, 2344170856u, 4272470690u,
     };
@@ -59,7 +59,7 @@ TEST_CASE("next_u32: the upper 32 bits of the seed matter", "[random][golden]") 
 }
 
 TEST_CASE("uniform: golden sequence for seed 67, n = 52", "[random][golden]") {
-    eng::random rng{67};
+    eng::Random rng{67};
     const std::array<std::uint32_t, 10> expected{6, 24, 9, 49, 46, 26, 21, 32, 37, 25};
     for (auto e : expected) {
         REQUIRE(rng.uniform(52) == e);
@@ -67,7 +67,7 @@ TEST_CASE("uniform: golden sequence for seed 67, n = 52", "[random][golden]") {
 }
 
 TEST_CASE("shuffle: golden deck for seed 67", "[random][golden]") {
-    eng::random rng{67};
+    eng::Random rng{67};
     std::array<int, 52> deck{};
     std::iota(deck.begin(), deck.end(), 0);
     rng.shuffle(deck);
@@ -85,21 +85,21 @@ TEST_CASE("shuffle: golden deck for seed 67", "[random][golden]") {
 // ---------------------------------------------------------------------------
 
 TEST_CASE("Same seed gives the same stream", "[random]") {
-    eng::random a{123456789};
-    eng::random b{123456789};
+    eng::Random a{123456789};
+    eng::Random b{123456789};
     for (int i = 0; i < 1000; ++i) {
         REQUIRE(a.next_u32() == b.next_u32());
     }
 }
 
 TEST_CASE("seed() returns the seed the generator was built with", "[random]") {
-    eng::random rng{0xDEADBEEFCAFEBABEull};
+    eng::Random rng{0xDEADBEEFCAFEBABEull};
     rng.next_u32();
     REQUIRE(rng.seed() == 0xDEADBEEFCAFEBABEull);
 }
 
 TEST_CASE("uniform stays in range", "[random]") {
-    eng::random rng{1};
+    eng::Random rng{1};
 
     SECTION("n = 1 always gives 0") {
         for (int i = 0; i < 1000; ++i) {
@@ -124,7 +124,7 @@ TEST_CASE("uniform(52) is unbiased (chi-square)", "[random][statistics]") {
     constexpr std::uint32_t n = 52;
     constexpr int per_bucket = 20'000;
 
-    eng::random rng{2024};
+    eng::Random rng{2024};
     std::array<int, n> counts{};
     for (int i = 0; i < static_cast<int>(n) * per_bucket; ++i) {
         ++counts[rng.uniform(n)];
@@ -139,7 +139,7 @@ TEST_CASE("uniform(52) is unbiased (chi-square)", "[random][statistics]") {
 }
 
 TEST_CASE("shuffle produces a permutation", "[random]") {
-    eng::random rng{7};
+    eng::Random rng{7};
 
     SECTION("empty and single-element inputs are fine") {
         std::vector<int> empty;
@@ -171,7 +171,7 @@ TEST_CASE("shuffle hits all 6 orderings of 3 elements equally often", "[random][
     constexpr int trials = 600'000;
     constexpr int expected = trials / 6;
 
-    eng::random rng{99};
+    eng::Random rng{99};
     std::map<std::array<int, 3>, int> counts;
     for (int t = 0; t < trials; ++t) {
         std::array<int, 3> a{0, 1, 2};

@@ -22,26 +22,31 @@ int main() {
   #endif
 #endif
 
-    mks::engine::Table<8> table;
+    mks::engine::Random rng { 67 };
+    mks::engine::Table<2> table;
 
-    mks::engine::print_cards(table.deck);
-    std::cout << "| ";
-    mks::engine::print_cards(table.player[0]);
-    std::cout << std::endl;
+    mks::engine::print_table(table);
+    mks::engine::draw(table, 0, rng);
+    mks::engine::draw(table, 1, rng);
+    mks::engine::print_table(table);
 
-    mks::engine::draw(table.deck, table.player[0], 12);
+    mks::engine::draw(table, 0, rng);
+    mks::engine::draw(table, 1, rng);
+    mks::engine::print_table(table);
 
-    mks::engine::print_cards(table.deck);
-    std::cout << "| ";
-    mks::engine::print_cards(table.player[0]);
-    std::cout << std::endl;
+    mks::engine::draw(table, -1, rng);
+    mks::engine::draw(table, -2, rng);
+    mks::engine::draw(table, -2, rng);
+    mks::engine::draw(table, -2, rng);
+    mks::engine::print_table(table);
 
-    mks::engine::draw(table.deck, table.player[0], 29);
+    mks::engine::draw(table, -1, rng);
+    mks::engine::draw(table, -3, rng);
+    mks::engine::print_table(table);
 
-    mks::engine::print_cards(table.deck);
-    std::cout << "| ";
-    mks::engine::print_cards(table.player[0]);
-    std::cout << std::endl;
+    mks::engine::draw(table, -1, rng);
+    mks::engine::draw(table, -4, rng);
+    mks::engine::print_table(table);
 
     return 0;
 }
