@@ -21,26 +21,25 @@ int main() {
   #endif
 #endif
 
-    std::uint64_t deck = mks::engine::construct_deck();
-    std::uint64_t hand { 0 };
+    mks::engine::Table<8> table;
 
-    mks::engine::print_cards(deck);
+    mks::engine::print_cards(table.deck);
     std::cout << "| ";
-    mks::engine::print_cards(hand);
+    mks::engine::print_cards(table.player[0]);
     std::cout << std::endl;
 
-    mks::engine::draw(deck, hand, 12);
+    mks::engine::draw(table.deck, table.player[0], 12);
 
-    mks::engine::print_cards(deck);
+    mks::engine::print_cards(table.deck);
     std::cout << "| ";
-    mks::engine::print_cards(hand);
+    mks::engine::print_cards(table.player[0]);
     std::cout << std::endl;
 
-    mks::engine::draw(deck, hand, 29);
+    mks::engine::draw(table.deck, table.player[0], 29);
 
-    mks::engine::print_cards(deck);
+    mks::engine::print_cards(table.deck);
     std::cout << "| ";
-    mks::engine::print_cards(hand);
+    mks::engine::print_cards(table.player[0]);
     std::cout << std::endl;
 
     return 0;
