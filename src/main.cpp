@@ -48,5 +48,9 @@ int main() {
     mks::engine::draw(table, -4, rng);
     mks::engine::print_table(table);
 
+    table.reset();
+
+    mks::engine::print_table(table);
+
     return 0;
 }

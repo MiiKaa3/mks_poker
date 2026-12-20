@@ -14,6 +14,17 @@ struct Table {
     std::array<std::uint64_t, 3> board { };
     std::uint64_t burn { 0 };
     std::array<std::uint64_t, N> player {};
+
+    void reset() {
+        deck = construct_deck();
+        board[0] = std::uint64_t{0};
+        board[1] = std::uint64_t{0};
+        board[2] = std::uint64_t{0};
+        burn = std::uint64_t{0};
+        for (size_t i = 0; i < N; ++i) {
+            player[i] = std::uint64_t{0};
+        }
+    }
 };
 
 template <std::size_t N>
